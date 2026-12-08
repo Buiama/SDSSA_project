@@ -1,0 +1,437 @@
+{
+  "file": "sample_03.apk",
+  "size_bytes": 784549,
+  "sha256": "0a3f396289d0e43afa4bfe5954e99e66e3f4cb4f0454b6105c72b37a67067d08",
+  "md5": "f99a9f281e6b80d765db0a440e782a60",
+  "package": "com.lsdroid.cerberus",
+  "app_name": "Cerberus",
+  "version_name": "2.3",
+  "version_code": "18",
+  "min_sdk": "8",
+  "target_sdk": "14",
+  "signing": {
+    "v1": true,
+    "v2": false,
+    "v3": false,
+    "certificates": [
+      {
+        "subject": "Common Name: Luca Sagaria, Organizational Unit: Unknown, Organization: Unknown, Locality: Unknown, State/Province: Unknown, Country: Unknown",
+        "issuer": "Common Name: Luca Sagaria, Organizational Unit: Unknown, Organization: Unknown, Locality: Unknown, State/Province: Unknown, Country: Unknown",
+        "sha256": "6BCE75CE2965CCA74379B2AE2A5913A09B6C20BA0FD1434232106EA7DF27BED4"
+      }
+    ]
+  },
+  "archive": {
+    "dex_files": [
+      "classes.dex"
+    ],
+    "native_abis": [],
+    "native_lib_count": 0,
+    "entry_count": 33
+  },
+  "permissions": [
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.ACCESS_WIFI_STATE",
+    "android.permission.CALL_PHONE",
+    "android.permission.CAMERA",
+    "android.permission.CHANGE_NETWORK_STATE",
+    "android.permission.CHANGE_WIFI_STATE",
+    "android.permission.INTERNET",
+    "android.permission.MODIFY_AUDIO_SETTINGS",
+    "android.permission.MODIFY_PHONE_STATE",
+    "android.permission.PROCESS_OUTGOING_CALLS",
+    "android.permission.READ_CALL_LOG",
+    "android.permission.READ_CONTACTS",
+    "android.permission.READ_PHONE_STATE",
+    "android.permission.READ_SMS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.RECEIVE_SMS",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.SEND_SMS",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.VIBRATE",
+    "android.permission.WAKE_LOCK",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.WRITE_SECURE_SETTINGS",
+    "android.permission.WRITE_SETTINGS",
+    "com.android.vending.BILLING",
+    "com.google.android.c2dm.permission.RECEIVE",
+    "com.latedroid.juicedefender.permission.CONTROL_JUICEDEFENDER",
+    "com.latedroid.juicedefender.permission.TOGGLE_MOBILE_DATA",
+    "com.lsdroid.cerberus.permission.C2D_MESSAGE"
+  ],
+  "permission_categories": {
+    "location": [
+      "android.permission.ACCESS_COARSE_LOCATION",
+      "android.permission.ACCESS_FINE_LOCATION"
+    ],
+    "sms_mms": [
+      "android.permission.READ_SMS",
+      "android.permission.RECEIVE_SMS",
+      "android.permission.SEND_SMS"
+    ],
+    "calls_phone": [
+      "android.permission.CALL_PHONE",
+      "android.permission.PROCESS_OUTGOING_CALLS",
+      "android.permission.READ_CALL_LOG",
+      "android.permission.READ_PHONE_STATE"
+    ],
+    "contacts_accounts": [
+      "android.permission.READ_CONTACTS"
+    ],
+    "microphone": [
+      "android.permission.RECORD_AUDIO"
+    ],
+    "camera": [
+      "android.permission.CAMERA"
+    ],
+    "storage_media": [
+      "android.permission.WRITE_EXTERNAL_STORAGE"
+    ],
+    "network": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.ACCESS_WIFI_STATE",
+      "android.permission.CHANGE_WIFI_STATE",
+      "android.permission.INTERNET"
+    ],
+    "persistence_background": [
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.WAKE_LOCK"
+    ],
+    "privileged_control": [
+      "android.permission.SYSTEM_ALERT_WINDOW"
+    ]
+  },
+  "uncategorized_platform_permissions": [
+    "android.permission.CHANGE_NETWORK_STATE",
+    "android.permission.MODIFY_AUDIO_SETTINGS",
+    "android.permission.MODIFY_PHONE_STATE",
+    "android.permission.VIBRATE",
+    "android.permission.WRITE_SECURE_SETTINGS",
+    "android.permission.WRITE_SETTINGS",
+    "com.android.vending.BILLING"
+  ],
+  "components": {
+    "activity": [
+      {
+        "name": "com.lsdroid.cerberus.StartActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": [
+          {
+            "actions": [
+              "android.intent.action.MAIN"
+            ],
+            "categories": [
+              "android.intent.category.LAUNCHER"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "com.lsdroid.cerberus.CreateAccount",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.Login",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.Buy",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.ForgotPwd",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.FirstConfig",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.FirstSimChecker",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.Configure",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.DisableAdmin",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.SimChecker",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.AlarmActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.SnapPicActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.MessageActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.SnapPicActivity2",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.EmergencyMode",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.LogActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.StartActivity2",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.VideoActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.VideoActivity2",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      }
+    ],
+    "service": [
+      {
+        "name": "com.lsdroid.cerberus.CerberusService",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.TrackService",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.SnapPicService",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.VideoService",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "com.lsdroid.cerberus.BillingService",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      }
+    ],
+    "receiver": [
+      {
+        "name": "com.lsdroid.cerberus.AdminReceiver",
+        "exported": null,
+        "enabled": null,
+        "permission": "android.permission.BIND_DEVICE_ADMIN",
+        "filters": [
+          {
+            "actions": [
+              "android.app.action.DEVICE_ADMIN_ENABLED"
+            ],
+            "categories": []
+          }
+        ]
+      },
+      {
+        "name": "com.lsdroid.cerberus.SmsReceiver",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": [
+          {
+            "actions": [
+              "android.provider.Telephony.SMS_RECEIVED"
+            ],
+            "categories": []
+          }
+        ]
+      },
+      {
+        "name": "com.lsdroid.cerberus.BootReceiver",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": [
+          {
+            "actions": [
+              "android.intent.action.BOOT_COMPLETED"
+            ],
+            "categories": [
+              "android.intent.category.HOME"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "com.lsdroid.cerberus.C2DMReceiver",
+        "exported": null,
+        "enabled": null,
+        "permission": "com.google.android.c2dm.permission.SEND",
+        "filters": [
+          {
+            "actions": [
+              "com.google.android.c2dm.intent.RECEIVE"
+            ],
+            "categories": [
+              "com.lsdroid.cerberus"
+            ]
+          },
+          {
+            "actions": [
+              "com.google.android.c2dm.intent.REGISTRATION"
+            ],
+            "categories": [
+              "com.lsdroid.cerberus"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "com.lsdroid.cerberus.BillingReceiver",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": [
+          {
+            "actions": [
+              "com.android.vending.billing.IN_APP_NOTIFY",
+              "com.android.vending.billing.RESPONSE_CODE",
+              "com.android.vending.billing.PURCHASE_STATE_CHANGED"
+            ],
+            "categories": []
+          }
+        ]
+      },
+      {
+        "name": "com.lsdroid.cerberus.ConnectivityReceiver",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": [
+          {
+            "actions": [
+              "android.net.conn.CONNECTIVITY_CHANGE"
+            ],
+            "categories": []
+          }
+        ]
+      },
+      {
+        "name": "com.lsdroid.cerberus.StartReceiver",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": [
+          {
+            "actions": [
+              "android.intent.action.NEW_OUTGOING_CALL"
+            ],
+            "categories": [
+              "android.intent.category.DEFAULT"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "com.lsdroid.cerberus.TrackReceiver",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      }
+    ],
+    "provider": []
+  },
+  "indicators": {
+    "has_launcher_activity": true,
+    "boot_receiver": true,
+    "sms_received_receiver": true,
+    "call_state_or_outgoing_receiver": true,
+    "accessibility_service": [],
+    "notification_listener": [],
+    "device_admin_receiver": [
+      "com.lsdroid.cerberus.AdminReceiver"
+    ],
+    "overlay_permission": true,
+    "exported_components_explicit": 0,
+    "exported_components": 8
+  }
+}

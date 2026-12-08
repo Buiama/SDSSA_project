@@ -1,0 +1,121 @@
+{
+  "file": "sample_03.xml",
+  "flows_all_reported_by_flowdroid": 60,
+  "filters": {
+    "sink_regex": "org\\.apache\\.http\\.client|org\\.apache\\.http\\.impl\\.client|java\\.net|SmsManager|OutputStream|Writer|android\\.util\\.Log",
+    "source_regex": null
+  },
+  "flows_total": 60,
+  "flows_distinct": 26,
+  "unique_pairs": 12,
+  "pairs": [
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 6,
+      "count_raw": 16,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.location.Location.getLongitude",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 3,
+      "count_raw": 6,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getSubscriberId",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 3,
+      "count_raw": 6,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.location.Location.getLatitude",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 3,
+      "count_raw": 6,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getDeviceId",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 2,
+      "count_raw": 6,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getLine1Number",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 2,
+      "count_raw": 4,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getSimSerialNumber",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 2,
+      "count_raw": 4,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.telephony.SmsMessage.getMessageBody",
+      "sink": "java.io.BufferedWriter.write",
+      "count": 1,
+      "count_raw": 4,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.SmsReceiver: void onReceive(android.content.Context,android.content.Intent)>"
+      ]
+    },
+    {
+      "source": "android.location.LocationManager.getLastKnownLocation",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 1,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.net.wifi.WifiInfo.getSSID",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 1,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.location.Location.getLatitude",
+      "sink": "java.io.BufferedWriter.write",
+      "count": 1,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.TrackReceiver: void onReceive(android.content.Context,android.content.Intent)>"
+      ]
+    },
+    {
+      "source": "android.location.Location.getLongitude",
+      "sink": "java.io.BufferedWriter.write",
+      "count": 1,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.TrackReceiver: void onReceive(android.content.Context,android.content.Intent)>"
+      ]
+    }
+  ]
+}

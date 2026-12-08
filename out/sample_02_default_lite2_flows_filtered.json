@@ -1,0 +1,60 @@
+{
+  "file": "sample_02.xml",
+  "flows_all_reported_by_flowdroid": 35,
+  "filters": {
+    "sink_regex": "org\\.apache\\.http\\.client|org\\.apache\\.http\\.impl\\.client|java\\.net|SmsManager|OutputStream|Writer|android\\.util\\.Log",
+    "source_regex": null
+  },
+  "flows_total": 8,
+  "flows_distinct": 8,
+  "unique_pairs": 5,
+  "pairs": [
+    {
+      "source": "javax.net.ssl.HttpsURLConnection.getInputStream",
+      "sink": "android.util.Log.e",
+      "count": 4,
+      "count_raw": 4,
+      "enclosing_methods_sample": [
+        "<com.adjust.sdk.z: void a(java.lang.String,java.lang.Object[])>",
+        "<com.adjust.sdk.z: void c(java.lang.String,java.lang.Object[])>",
+        "<com.adjust.sdk.z: void e(java.lang.String,java.lang.Object[])>"
+      ]
+    },
+    {
+      "source": "javax.net.ssl.HttpsURLConnection.getInputStream",
+      "sink": "android.util.Log.v",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.adjust.sdk.z: void a(java.lang.String,java.lang.Object[])>"
+      ]
+    },
+    {
+      "source": "javax.net.ssl.HttpsURLConnection.getInputStream",
+      "sink": "android.util.Log.i",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.adjust.sdk.z: void c(java.lang.String,java.lang.Object[])>"
+      ]
+    },
+    {
+      "source": "android.content.ContentResolver.query",
+      "sink": "android.util.Log.d",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.mspy.lite.child.sensor.n: void a(android.database.Cursor)>"
+      ]
+    },
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "android.util.Log.d",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.mspy.lite.child.sensor.n: void a(android.database.Cursor)>"
+      ]
+    }
+  ]
+}

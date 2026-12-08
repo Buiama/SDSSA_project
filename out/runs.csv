@@ -1,0 +1,19 @@
+dir,config,app,status,leaks,flows,solver_s,peak_mb,warn_at_mb,xml
+results_default,"default source/sink list, FlowDroid defaults, heap 4 GB",sample_01,COMPLETE,1,14,5,342,-,yes
+results_starter,"custom list v1, defaults, heap 4 GB",sample_01,COMPLETE,0,0,2,141,-,no
+results_starter_v2,"custom list v2, defaults, heap 4 GB",sample_01,COMPLETE,2,28,4,149,-,yes
+results_default_lite,"default list, lite (--aliasflowins --aplength 3 --pathalgo SOURCESONLY), heap 7 GB",sample_01,COMPLETE,1,14,2,138,-,yes
+results_default,"default source/sink list, FlowDroid defaults, heap 4 GB",sample_02,TRUNCATED (memory),22,81,7171,3976,3915,yes
+results_starter,"custom list v1, defaults, heap 4 GB",sample_02,COMPLETE,2,2,357,2643,-,yes
+results_starter_v2,"custom list v2, defaults, heap 4 GB",sample_02,TRUNCATED (memory),1,1,63,3949,3917,yes
+results_default_bigmem,"default list, defaults, heap 10 GB",sample_02,"TRUNCATED (memory), no result (interrupted)",-,-,-,-,9811,no
+results_starter_v2_bigmem,"custom list v2, defaults, heap 10 GB",sample_02,CRASHED,0,0,-,-,-,no
+results_default_lite,"default list, lite (--aliasflowins --aplength 3 --pathalgo SOURCESONLY), heap 7 GB",sample_02,TRUNCATED (memory),27,165,205,7174,6948,yes
+results_default_lite2,"default list, lite2 (--aliasflowins --aplength 2 --pathalgo SOURCESONLY --nostatic), heap 7 GB",sample_02,TRUNCATED (memory),20,35,173,7063,6887,yes
+results_sample02_v3,"custom list v3 (sample_02), --pathalgo SOURCESONLY, heap 7 GB",sample_02,COMPLETE,2,2,24,2067,-,yes
+results_sample02_stage1,"custom list stage1 collect->persist (sample_02), --pathalgo SOURCESONLY, heap 7 GB",sample_02,COMPLETE,2,2,35,1188,-,yes
+results_starter_v2_rerun,"custom list v2, single thread (--maxthreadnum 1), heap 7 GB",sample_02,TRUNCATED (memory),1,1,558,6891,6834,yes
+results_default,"default source/sink list, FlowDroid defaults, heap 4 GB",sample_03,COMPLETE,65,120,859,1157,-,yes
+results_starter,"custom list v1, defaults, heap 4 GB",sample_03,COMPLETE,0,0,26,1150,-,no
+results_starter_v2,"custom list v2, defaults, heap 4 GB",sample_03,COMPLETE,8,60,71,1290,-,yes
+results_default_lite,"default list, lite (--aliasflowins --aplength 3 --pathalgo SOURCESONLY), heap 7 GB",sample_03,COMPLETE,67,123,3,229,-,yes

@@ -1,0 +1,127 @@
+{
+  "file": "sample_02.xml",
+  "flows_all_reported_by_flowdroid": 35,
+  "filters": {
+    "sink_regex": null,
+    "source_regex": null
+  },
+  "flows_total": 35,
+  "flows_distinct": 35,
+  "unique_pairs": 12,
+  "pairs": [
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "android.content.ContentResolver.query",
+      "count": 5,
+      "count_raw": 5,
+      "enclosing_methods_sample": [
+        "<com.mspy.lite.child.sensor.b: void a(java.lang.String,com.mspy.lite.child.model.a.c)>",
+        "<com.mspy.lite.child.sensor.b: void b(java.lang.String,com.mspy.lite.child.model.a.c)>",
+        "<com.mspy.lite.child.sensor.b: void c(java.lang.String,com.mspy.lite.child.model.a.c)>"
+      ]
+    },
+    {
+      "source": "android.content.ContentResolver.query",
+      "sink": "android.content.ContentResolver.query",
+      "count": 4,
+      "count_raw": 4,
+      "enclosing_methods_sample": [
+        "<com.mspy.lite.child.sensor.i: java.lang.String a(long)>",
+        "<com.mspy.lite.child.sensor.i: void a(long,com.mspy.lite.child.model.a.f,boolean)>"
+      ]
+    },
+    {
+      "source": "javax.net.ssl.HttpsURLConnection.getInputStream",
+      "sink": "android.util.Log.e",
+      "count": 4,
+      "count_raw": 4,
+      "enclosing_methods_sample": [
+        "<com.adjust.sdk.z: void a(java.lang.String,java.lang.Object[])>",
+        "<com.adjust.sdk.z: void c(java.lang.String,java.lang.Object[])>",
+        "<com.adjust.sdk.z: void e(java.lang.String,java.lang.Object[])>"
+      ]
+    },
+    {
+      "source": "android.content.ContentResolver.query",
+      "sink": "android.content.Context.startService",
+      "count": 4,
+      "count_raw": 4,
+      "enclosing_methods_sample": [
+        "<com.mspy.lite.child.service.PanicModeService: void a(android.content.Context)>",
+        "<com.mspy.lite.child.service.PanicModeService: void a(android.content.Context,boolean)>"
+      ]
+    },
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "com.mspy.lite.parent.ui.ManageSubscriptionActivity.registerReceiver",
+      "count": 4,
+      "count_raw": 4,
+      "enclosing_methods_sample": [
+        "<com.mspy.lite.parent.ui.ManageSubscriptionActivity: void s()>"
+      ]
+    },
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "com.mspy.lite.parent.iab.a.startService",
+      "count": 4,
+      "count_raw": 4,
+      "enclosing_methods_sample": [
+        "<com.mspy.lite.parent.iab.a: void c(java.lang.String)>"
+      ]
+    },
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "com.mspy.lite.parent.iab.a.bindService",
+      "count": 4,
+      "count_raw": 4,
+      "enclosing_methods_sample": [
+        "<com.mspy.lite.parent.iab.a: void q()>"
+      ]
+    },
+    {
+      "source": "android.content.ContentResolver.query",
+      "sink": "android.content.SharedPreferences$Editor.putLong",
+      "count": 2,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<com.mspy.lite.common.c.a: void a(java.lang.String,long)>"
+      ]
+    },
+    {
+      "source": "javax.net.ssl.HttpsURLConnection.getInputStream",
+      "sink": "android.util.Log.v",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.adjust.sdk.z: void a(java.lang.String,java.lang.Object[])>"
+      ]
+    },
+    {
+      "source": "javax.net.ssl.HttpsURLConnection.getInputStream",
+      "sink": "android.util.Log.i",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.adjust.sdk.z: void c(java.lang.String,java.lang.Object[])>"
+      ]
+    },
+    {
+      "source": "android.content.ContentResolver.query",
+      "sink": "android.util.Log.d",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.mspy.lite.child.sensor.n: void a(android.database.Cursor)>"
+      ]
+    },
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "android.util.Log.d",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.mspy.lite.child.sensor.n: void a(android.database.Cursor)>"
+      ]
+    }
+  ]
+}

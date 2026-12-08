@@ -1,0 +1,120 @@
+{
+    "stalkerware_likelihood": "high",
+    "rationale": "The APK identifies as com.mspy.lite (E1) and requests sensitive surveillance permissions for fine location (E2), SMS messages (E3), call logs and phone state (E4), contacts (E5), and camera access (E6), combined with internet access (E7) and boot persistence (E8, E10). Although FlowDroid only reported flows into android.util.Log (E14, E16, E18-E29), those results are incomplete lower bounds due to out-of-memory failures (E30), analysis crashes (E31), and unrecognized okhttp3/retrofit2 network sinks (E32).",
+    "data_categories": [
+        {
+            "category": "location",
+            "evidence": [
+                "E2"
+            ]
+        },
+        {
+            "category": "sms",
+            "evidence": [
+                "E3"
+            ]
+        },
+        {
+            "category": "calls_phone",
+            "evidence": [
+                "E4"
+            ]
+        },
+        {
+            "category": "contacts",
+            "evidence": [
+                "E5"
+            ]
+        },
+        {
+            "category": "camera",
+            "evidence": [
+                "E6"
+            ]
+        },
+        {
+            "category": "content_resolver_and_cursor_records",
+            "evidence": [
+                "E14",
+                "E16",
+                "E18",
+                "E21",
+                "E22",
+                "E24",
+                "E27"
+            ]
+        },
+        {
+            "category": "device_locale",
+            "evidence": [
+                "E19",
+                "E23",
+                "E25",
+                "E28"
+            ]
+        }
+    ],
+    "possible_transmission_channels": [
+        {
+            "channel": "network (INTERNET, HttpsURLConnection, okhttp3, retrofit2)",
+            "evidence": [
+                "E7",
+                "E20",
+                "E26",
+                "E29",
+                "E32"
+            ]
+        },
+        {
+            "channel": "android_system_logs (android.util.Log)",
+            "evidence": [
+                "E14",
+                "E16",
+                "E18",
+                "E19",
+                "E20",
+                "E21",
+                "E22",
+                "E23",
+                "E24",
+                "E25",
+                "E26",
+                "E27",
+                "E28",
+                "E29"
+            ]
+        }
+    ],
+    "concealment_or_persistence": [
+        {
+            "indicator": "boot_receiver enabled with RECEIVE_BOOT_COMPLETED permission",
+            "evidence": [
+                "E8",
+                "E10"
+            ]
+        },
+        {
+            "indicator": "WAKE_LOCK permission for background execution",
+            "evidence": [
+                "E8"
+            ]
+        },
+        {
+            "indicator": "UNINSTALL_SHORTCUT and INSTALL_SHORTCUT permissions declared alongside has_launcher_activity=true",
+            "evidence": [
+                "E9",
+                "E10"
+            ]
+        }
+    ],
+    "missing_evidence": [
+        "Direct taint flows from sensitive permissions (E2, E3, E4, E5, E6) to outbound network sinks are unknown due to FlowDroid heap OOMs (E30), internal framework crashes (E31), and unrecognized Retrofit sinks (E32).",
+        "Exact ContentResolver URIs queried (E14, E16, E22) and remote destinations contacted via HttpsURLConnection, okhttp3, or retrofit2 (E20, E32) are unknown.",
+        "Whether CAMERA (E6), UNINSTALL_SHORTCUT (E9), or the 14 services and 11 receivers (E10, E11) actively execute surveillance or icon-removal logic in code is unknown."
+    ],
+    "manual_checks_to_do": [
+        "Inspect Retrofit annotated interfaces, okhttp3 clients, and HttpsURLConnection usage to identify target URLs and outbound data payloads (E20, E32).",
+        "Review ContentResolver.query and Cursor.getString call sites to determine whether SMS, call logs, contacts, or location databases are read and serialized (E2, E3, E4, E5, E14, E18).",
+        "Examine the boot receiver, background services, and UNINSTALL_SHORTCUT calls to confirm persistence and shortcut-removal behavior (E8, E9, E10, E11)."
+    ]
+}

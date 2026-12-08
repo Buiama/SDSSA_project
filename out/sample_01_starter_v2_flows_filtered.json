@@ -1,0 +1,40 @@
+{
+  "file": "sample_01.xml",
+  "flows_all_reported_by_flowdroid": 28,
+  "filters": {
+    "sink_regex": "org\\.apache\\.http\\.client|org\\.apache\\.http\\.impl\\.client|java\\.net|SmsManager|OutputStream|Writer|android\\.util\\.Log",
+    "source_regex": null
+  },
+  "flows_total": 28,
+  "flows_distinct": 14,
+  "unique_pairs": 3,
+  "pairs": [
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 12,
+      "count_raw": 24,
+      "enclosing_methods_sample": [
+        "<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "pl.lidwin.letmespy.RegisterActivity.findViewById",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 1,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "pl.lidwin.letmespy.LoginActivity.findViewById",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 1,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<pl.lidwin.letmespy.library.MyIO: java.lang.String PostString(java.lang.String,java.util.List)>"
+      ]
+    }
+  ]
+}

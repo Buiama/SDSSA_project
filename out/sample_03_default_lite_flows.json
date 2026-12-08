@@ -1,0 +1,370 @@
+{
+  "file": "sample_03.xml",
+  "flows_all_reported_by_flowdroid": 123,
+  "filters": {
+    "sink_regex": null,
+    "source_regex": null
+  },
+  "flows_total": 123,
+  "flows_distinct": 102,
+  "unique_pairs": 37,
+  "pairs": [
+    {
+      "source": "org.apache.http.HttpResponse.getEntity",
+      "sink": "android.content.SharedPreferences$Editor.putString",
+      "count": 11,
+      "count_raw": 11,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.ConnectivityReceiver$1: void run()>",
+        "<com.lsdroid.cerberus.Utils: boolean restoreConf(java.lang.String,android.content.Context)>"
+      ]
+    },
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "android.content.SharedPreferences$Editor.putString",
+      "count": 9,
+      "count_raw": 9,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.EmergencyMode: void saveConfig()>",
+        "<com.lsdroid.cerberus.FirstSimChecker: void saveConfig()>",
+        "<com.lsdroid.cerberus.SimChecker: void saveConfig()>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getDeviceId",
+      "sink": "com.lsdroid.cerberus.CerberusService.startService",
+      "count": 6,
+      "count_raw": 6,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.CerberusService$12: void run()>",
+        "<com.lsdroid.cerberus.CerberusService: void captureVideo(java.lang.String,java.lang.String)>",
+        "<com.lsdroid.cerberus.CerberusService: void enableData(java.lang.String)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getSubscriberId",
+      "sink": "android.content.SharedPreferences$Editor.putString",
+      "count": 6,
+      "count_raw": 6,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Configure: android.preference.PreferenceScreen createPreferenceHierarchy()>",
+        "<com.lsdroid.cerberus.FirstSimChecker: void saveConfig()>",
+        "<com.lsdroid.cerberus.SimChecker: void saveConfig()>"
+      ]
+    },
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 6,
+      "count_raw": 8,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "org.apache.http.HttpResponse.getEntity",
+      "sink": "android.os.Bundle.putString",
+      "count": 5,
+      "count_raw": 5,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Login$2$1: void run()>",
+        "<com.lsdroid.cerberus.StartActivity$3: void run()>",
+        "<com.lsdroid.cerberus.StartActivity2$3: void run()>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getDeviceId",
+      "sink": "java.lang.String.replace",
+      "count": 4,
+      "count_raw": 4,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String deviceId(android.content.Context,android.telephony.TelephonyManager)>"
+      ]
+    },
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "com.lsdroid.cerberus.EmergencyMode.startActivityForResult",
+      "count": 3,
+      "count_raw": 9,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.EmergencyMode$1: void onClick(android.view.View)>",
+        "<com.lsdroid.cerberus.EmergencyMode$2: void onClick(android.view.View)>",
+        "<com.lsdroid.cerberus.EmergencyMode$3: void onClick(android.view.View)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getSubscriberId",
+      "sink": "com.lsdroid.cerberus.SimChecker.startActivityForResult",
+      "count": 3,
+      "count_raw": 3,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.SimChecker$1: void onClick(android.view.View)>",
+        "<com.lsdroid.cerberus.SimChecker$2: void onClick(android.view.View)>",
+        "<com.lsdroid.cerberus.SimChecker$3: void onClick(android.view.View)>"
+      ]
+    },
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "com.lsdroid.cerberus.SimChecker.startActivityForResult",
+      "count": 3,
+      "count_raw": 9,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.SimChecker$1: void onClick(android.view.View)>",
+        "<com.lsdroid.cerberus.SimChecker$2: void onClick(android.view.View)>",
+        "<com.lsdroid.cerberus.SimChecker$3: void onClick(android.view.View)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getSubscriberId",
+      "sink": "com.lsdroid.cerberus.FirstSimChecker.startActivityForResult",
+      "count": 3,
+      "count_raw": 3,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.FirstSimChecker$1: void onClick(android.view.View)>",
+        "<com.lsdroid.cerberus.FirstSimChecker$2: void onClick(android.view.View)>",
+        "<com.lsdroid.cerberus.FirstSimChecker$3: void onClick(android.view.View)>"
+      ]
+    },
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "com.lsdroid.cerberus.FirstSimChecker.startActivityForResult",
+      "count": 3,
+      "count_raw": 9,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.FirstSimChecker$1: void onClick(android.view.View)>",
+        "<com.lsdroid.cerberus.FirstSimChecker$2: void onClick(android.view.View)>",
+        "<com.lsdroid.cerberus.FirstSimChecker$3: void onClick(android.view.View)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getDeviceId",
+      "sink": "com.lsdroid.cerberus.FirstSimChecker.startActivityForResult",
+      "count": 3,
+      "count_raw": 3,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.FirstSimChecker$1: void onClick(android.view.View)>",
+        "<com.lsdroid.cerberus.FirstSimChecker$2: void onClick(android.view.View)>",
+        "<com.lsdroid.cerberus.FirstSimChecker$3: void onClick(android.view.View)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getSubscriberId",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 3,
+      "count_raw": 3,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.location.Location.getLongitude",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 3,
+      "count_raw": 3,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.location.Location.getLatitude",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 3,
+      "count_raw": 3,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getDeviceId",
+      "sink": "com.lsdroid.cerberus.CerberusService.sendBroadcast",
+      "count": 2,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.CerberusService: void enableData(java.lang.String)>",
+        "<com.lsdroid.cerberus.CerberusService: void enableWifi(java.lang.String)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getDeviceId",
+      "sink": "com.lsdroid.cerberus.TrackService.registerReceiver",
+      "count": 2,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.TrackService: int onStartCommand(android.content.Intent,int,int)>",
+        "<com.lsdroid.cerberus.TrackService: void batteryLevel()>"
+      ]
+    },
+    {
+      "source": "com.lsdroid.cerberus.CreateAccount.findViewById",
+      "sink": "com.lsdroid.cerberus.CreateAccount.startService",
+      "count": 2,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.CreateAccount$4: void onClick(android.view.View)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getDeviceId",
+      "sink": "com.lsdroid.cerberus.TrackService.sendBroadcast",
+      "count": 2,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.TrackService$1: void onLocationChanged(android.location.Location)>",
+        "<com.lsdroid.cerberus.TrackService$2: void onLocationChanged(android.location.Location)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getDeviceId",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 2,
+      "count_raw": 3,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getSimSerialNumber",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 2,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getLine1Number",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 2,
+      "count_raw": 2,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getDeviceId",
+      "sink": "android.content.Context.registerReceiver",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.CerberusService: void batteryLevel(android.content.Context)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getDeviceId",
+      "sink": "com.lsdroid.cerberus.CerberusService.registerReceiver",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.CerberusService: void enableWifi(java.lang.String)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getDeviceId",
+      "sink": "com.lsdroid.cerberus.CreateAccount.startService",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.CreateAccount$4: void onClick(android.view.View)>"
+      ]
+    },
+    {
+      "source": "org.apache.http.HttpResponse.getEntity",
+      "sink": "com.lsdroid.cerberus.Buy.startService",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Buy: void onCreate(android.os.Bundle)>"
+      ]
+    },
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "android.content.ContentResolver.query",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String getContactByAddr(android.content.Context,java.lang.String)>"
+      ]
+    },
+    {
+      "source": "org.apache.http.HttpResponse.getEntity",
+      "sink": "java.io.ByteArrayOutputStream.write",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpGet(java.lang.String)>"
+      ]
+    },
+    {
+      "source": "com.lsdroid.cerberus.Login.findViewById",
+      "sink": "com.lsdroid.cerberus.Login.startService",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Login: void onCreate(android.os.Bundle)>"
+      ]
+    },
+    {
+      "source": "android.telephony.TelephonyManager.getDeviceId",
+      "sink": "com.lsdroid.cerberus.Login.startService",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Login: void onCreate(android.os.Bundle)>"
+      ]
+    },
+    {
+      "source": "org.apache.http.HttpResponse.getEntity",
+      "sink": "com.lsdroid.cerberus.BillingService.bindService",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.BillingService: void onCreate()>"
+      ]
+    },
+    {
+      "source": "android.location.Location.getLongitude",
+      "sink": "java.io.BufferedWriter.write",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.TrackReceiver: void onReceive(android.content.Context,android.content.Intent)>"
+      ]
+    },
+    {
+      "source": "android.location.Location.getLatitude",
+      "sink": "java.io.BufferedWriter.write",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.TrackReceiver: void onReceive(android.content.Context,android.content.Intent)>"
+      ]
+    },
+    {
+      "source": "android.net.wifi.WifiInfo.getSSID",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "android.location.LocationManager.getLastKnownLocation",
+      "sink": "org.apache.http.impl.client.DefaultHttpClient.execute",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.Utils: java.lang.String doHttpPost(java.lang.String,java.util.List)>"
+      ]
+    },
+    {
+      "source": "org.apache.http.HttpResponse.getEntity",
+      "sink": "android.content.Context.startService",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.lsdroid.cerberus.ConnectivityReceiver$1: void run()>"
+      ]
+    }
+  ]
+}

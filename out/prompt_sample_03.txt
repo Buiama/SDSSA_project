@@ -1,0 +1,84 @@
+### SYSTEM
+You are assisting a defensive static-analysis study of Android apps for stalkerware indicators. Use ONLY the numbered evidence provided. Cite evidence IDs (E1, E2, ...) for every claim. If evidence is missing, say 'unknown' rather than guessing. Do not speculate about code you were not shown. Answer with a single JSON object and nothing else.
+
+### USER
+Prompt version: v2
+
+EVIDENCE
+E1: package=com.lsdroid.cerberus versionName=2.3 minSdk=8 targetSdk=14
+E2: permission category 'location': ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION
+E3: permission category 'sms_mms': READ_SMS, RECEIVE_SMS, SEND_SMS
+E4: permission category 'calls_phone': CALL_PHONE, PROCESS_OUTGOING_CALLS, READ_CALL_LOG, READ_PHONE_STATE
+E5: permission category 'contacts_accounts': READ_CONTACTS
+E6: permission category 'microphone': RECORD_AUDIO
+E7: permission category 'camera': CAMERA
+E8: permission category 'storage_media': WRITE_EXTERNAL_STORAGE
+E9: permission category 'network': ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, CHANGE_WIFI_STATE, INTERNET
+E10: permission category 'persistence_background': RECEIVE_BOOT_COMPLETED, WAKE_LOCK
+E11: permission category 'privileged_control': SYSTEM_ALERT_WINDOW
+E12: other platform permissions: CHANGE_NETWORK_STATE, MODIFY_AUDIO_SETTINGS, MODIFY_PHONE_STATE, VIBRATE, WRITE_SECURE_SETTINGS, WRITE_SETTINGS, BILLING
+E13: manifest indicators: {"has_launcher_activity": true, "boot_receiver": true, "sms_received_receiver": true, "call_state_or_outgoing_receiver": true, "accessibility_service": [], "notification_listener": [], "device_admin_receiver": ["com.lsdroid.cerberus.AdminReceiver"], "overlay_permission": true, "exported_components_explicit": 0, "exported_components": 8}
+E14: component counts: {"activity": 19, "service": 5, "receiver": 8, "provider": 0}
+E15: dex files=1 native libs=0
+E16: FlowDroid run 'sample_03_default_flows_filtered': 120 flows reported in total; 29 kept after filtering (sink filter: org\.apache\.http\.client|org\.apache\.http\.impl\.client|java\.net|SmsManager|OutputStream|Writer|android\.util\.Log); of these 26 are distinct (duplicate reports of the same connection removed); 12 unique source->sink pairs (a filtered list can hide flows to sinks that the filter does not cover)
+E17: flow [sample_03_default_flows_filtered]: android.database.Cursor.getString -> org.apache.http.impl.client.DefaultHttpClient.execute (x6)
+E18: flow [sample_03_default_flows_filtered]: android.telephony.TelephonyManager.getSubscriberId -> org.apache.http.impl.client.DefaultHttpClient.execute (x3)
+E19: flow [sample_03_default_flows_filtered]: android.location.Location.getLongitude -> org.apache.http.impl.client.DefaultHttpClient.execute (x3)
+E20: flow [sample_03_default_flows_filtered]: android.location.Location.getLatitude -> org.apache.http.impl.client.DefaultHttpClient.execute (x3)
+E21: flow [sample_03_default_flows_filtered]: android.telephony.TelephonyManager.getDeviceId -> org.apache.http.impl.client.DefaultHttpClient.execute (x2)
+E22: flow [sample_03_default_flows_filtered]: android.telephony.TelephonyManager.getSimSerialNumber -> org.apache.http.impl.client.DefaultHttpClient.execute (x2)
+E23: flow [sample_03_default_flows_filtered]: android.telephony.TelephonyManager.getLine1Number -> org.apache.http.impl.client.DefaultHttpClient.execute (x2)
+E24: flow [sample_03_default_flows_filtered]: org.apache.http.HttpResponse.getEntity -> java.io.ByteArrayOutputStream.write (x1)
+E25: flow [sample_03_default_flows_filtered]: android.location.Location.getLongitude -> java.io.BufferedWriter.write (x1)
+E26: flow [sample_03_default_flows_filtered]: android.location.Location.getLatitude -> java.io.BufferedWriter.write (x1)
+E27: flow [sample_03_default_flows_filtered]: android.net.wifi.WifiInfo.getSSID -> org.apache.http.impl.client.DefaultHttpClient.execute (x1)
+E28: flow [sample_03_default_flows_filtered]: android.location.LocationManager.getLastKnownLocation -> org.apache.http.impl.client.DefaultHttpClient.execute (x1)
+E29: FlowDroid run 'sample_03_starter_v2_flows': 60 flows reported in total; 60 kept after filtering (sink filter: None); of these 26 are distinct (duplicate reports of the same connection removed); 12 unique source->sink pairs (a filtered list can hide flows to sinks that the filter does not cover)
+E30: flow [sample_03_starter_v2_flows]: android.database.Cursor.getString -> org.apache.http.impl.client.DefaultHttpClient.execute (x6)
+E31: flow [sample_03_starter_v2_flows]: android.location.Location.getLongitude -> org.apache.http.impl.client.DefaultHttpClient.execute (x3)
+E32: flow [sample_03_starter_v2_flows]: android.telephony.TelephonyManager.getSubscriberId -> org.apache.http.impl.client.DefaultHttpClient.execute (x3)
+E33: flow [sample_03_starter_v2_flows]: android.location.Location.getLatitude -> org.apache.http.impl.client.DefaultHttpClient.execute (x3)
+E34: flow [sample_03_starter_v2_flows]: android.telephony.TelephonyManager.getDeviceId -> org.apache.http.impl.client.DefaultHttpClient.execute (x2)
+E35: flow [sample_03_starter_v2_flows]: android.telephony.TelephonyManager.getLine1Number -> org.apache.http.impl.client.DefaultHttpClient.execute (x2)
+E36: flow [sample_03_starter_v2_flows]: android.telephony.TelephonyManager.getSimSerialNumber -> org.apache.http.impl.client.DefaultHttpClient.execute (x2)
+E37: flow [sample_03_starter_v2_flows]: android.telephony.SmsMessage.getMessageBody -> java.io.BufferedWriter.write (x1)
+E38: flow [sample_03_starter_v2_flows]: android.location.LocationManager.getLastKnownLocation -> org.apache.http.impl.client.DefaultHttpClient.execute (x1)
+E39: flow [sample_03_starter_v2_flows]: android.net.wifi.WifiInfo.getSSID -> org.apache.http.impl.client.DefaultHttpClient.execute (x1)
+E40: flow [sample_03_starter_v2_flows]: android.location.Location.getLatitude -> java.io.BufferedWriter.write (x1)
+E41: flow [sample_03_starter_v2_flows]: android.location.Location.getLongitude -> java.io.BufferedWriter.write (x1)
+
+Return JSON with exactly this structure:
+{
+  "stalkerware_likelihood": "low | medium | high",
+  "rationale": "2-4 sentences citing evidence IDs",
+  "data_categories": [
+    {
+      "category": "e.g. location, sms, calls, contacts, audio, camera, media",
+      "evidence": [
+        "E#"
+      ]
+    }
+  ],
+  "possible_transmission_channels": [
+    {
+      "channel": "e.g. network, sms",
+      "evidence": [
+        "E#"
+      ]
+    }
+  ],
+  "concealment_or_persistence": [
+    {
+      "indicator": "e.g. no launcher activity, boot receiver",
+      "evidence": [
+        "E#"
+      ]
+    }
+  ],
+  "missing_evidence": [
+    "what you could not determine"
+  ],
+  "manual_checks_to_do": [
+    "specific things to verify manually in the decompiled code"
+  ]
+}

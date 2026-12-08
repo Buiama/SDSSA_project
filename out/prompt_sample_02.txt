@@ -1,0 +1,75 @@
+### SYSTEM
+You are assisting a defensive static-analysis study of Android apps for stalkerware indicators. Use ONLY the numbered evidence provided. Cite evidence IDs (E1, E2, ...) for every claim. If evidence is missing, say 'unknown' rather than guessing. Do not speculate about code you were not shown. Answer with a single JSON object and nothing else.
+
+### USER
+Prompt version: v2
+
+EVIDENCE
+E1: package=com.mspy.lite versionName=1.4.2 minSdk=15 targetSdk=25
+E2: permission category 'location': ACCESS_FINE_LOCATION
+E3: permission category 'sms_mms': READ_SMS
+E4: permission category 'calls_phone': READ_CALL_LOG, READ_PHONE_STATE
+E5: permission category 'contacts_accounts': READ_CONTACTS
+E6: permission category 'camera': CAMERA
+E7: permission category 'network': ACCESS_NETWORK_STATE, INTERNET
+E8: permission category 'persistence_background': RECEIVE_BOOT_COMPLETED, WAKE_LOCK
+E9: other platform permissions: VIBRATE, INSTALL_SHORTCUT, UNINSTALL_SHORTCUT, BILLING
+E10: manifest indicators: {"has_launcher_activity": true, "boot_receiver": true, "sms_received_receiver": false, "call_state_or_outgoing_receiver": false, "accessibility_service": [], "notification_listener": [], "device_admin_receiver": [], "overlay_permission": false, "exported_components_explicit": 11, "exported_components": 16}
+E11: component counts: {"activity": 26, "service": 14, "receiver": 11, "provider": 1}
+E12: dex files=1 native libs=0
+E13: FlowDroid run 'sample_02_sample02_v3_flows': 2 flows reported in total; 2 kept after filtering (sink filter: None); of these 2 are distinct (duplicate reports of the same connection removed); 1 unique source->sink pairs (a filtered list can hide flows to sinks that the filter does not cover)
+E14: flow [sample_02_sample02_v3_flows]: android.content.ContentResolver.query -> android.util.Log.d (x2)
+E15: FlowDroid run 'sample_02_sample02_stage1_flows': 2 flows reported in total; 2 kept after filtering (sink filter: None); of these 2 are distinct (duplicate reports of the same connection removed); 1 unique source->sink pairs (a filtered list can hide flows to sinks that the filter does not cover)
+E16: flow [sample_02_sample02_stage1_flows]: android.content.ContentResolver.query -> android.util.Log.d (x2)
+E17: FlowDroid run 'sample_02_default_lite_flows_filtered': 165 flows reported in total; 24 kept after filtering (sink filter: org\.apache\.http\.client|org\.apache\.http\.impl\.client|java\.net|SmsManager|OutputStream|Writer|android\.util\.Log); of these 24 are distinct (duplicate reports of the same connection removed); 12 unique source->sink pairs (a filtered list can hide flows to sinks that the filter does not cover)
+E18: flow [sample_02_default_lite_flows_filtered]: android.database.Cursor.getString -> android.util.Log.e (x5)
+E19: flow [sample_02_default_lite_flows_filtered]: java.util.Locale.getCountry -> android.util.Log.e (x5)
+E20: flow [sample_02_default_lite_flows_filtered]: javax.net.ssl.HttpsURLConnection.getInputStream -> android.util.Log.e (x4)
+E21: flow [sample_02_default_lite_flows_filtered]: android.database.Cursor.getString -> android.util.Log.d (x2)
+E22: flow [sample_02_default_lite_flows_filtered]: android.content.ContentResolver.query -> android.util.Log.d (x1)
+E23: flow [sample_02_default_lite_flows_filtered]: java.util.Locale.getCountry -> android.util.Log.d (x1)
+E24: flow [sample_02_default_lite_flows_filtered]: android.database.Cursor.getString -> android.util.Log.i (x1)
+E25: flow [sample_02_default_lite_flows_filtered]: java.util.Locale.getCountry -> android.util.Log.i (x1)
+E26: flow [sample_02_default_lite_flows_filtered]: javax.net.ssl.HttpsURLConnection.getInputStream -> android.util.Log.i (x1)
+E27: flow [sample_02_default_lite_flows_filtered]: android.database.Cursor.getString -> android.util.Log.v (x1)
+E28: flow [sample_02_default_lite_flows_filtered]: java.util.Locale.getCountry -> android.util.Log.v (x1)
+E29: flow [sample_02_default_lite_flows_filtered]: javax.net.ssl.HttpsURLConnection.getInputStream -> android.util.Log.v (x1)
+E30: analyst note: Runs of the default source/sink list on this app ran out of memory (4, 7 and 10 GB heap); their flows are lower bounds
+E31: analyst note: One run of a custom list crashed inside the analysis framework (internal exception); its zero flows are not a result
+E32: analyst note: Package tree of the APK includes okhttp3, retrofit2, de.greenrobot.dao (greenDAO), com.adjust.sdk, dagger and Google billing; Retrofit builds requests from annotated interfaces, which the taint analysis does not recognise as network sinks
+
+Return JSON with exactly this structure:
+{
+  "stalkerware_likelihood": "low | medium | high",
+  "rationale": "2-4 sentences citing evidence IDs",
+  "data_categories": [
+    {
+      "category": "e.g. location, sms, calls, contacts, audio, camera, media",
+      "evidence": [
+        "E#"
+      ]
+    }
+  ],
+  "possible_transmission_channels": [
+    {
+      "channel": "e.g. network, sms",
+      "evidence": [
+        "E#"
+      ]
+    }
+  ],
+  "concealment_or_persistence": [
+    {
+      "indicator": "e.g. no launcher activity, boot receiver",
+      "evidence": [
+        "E#"
+      ]
+    }
+  ],
+  "missing_evidence": [
+    "what you could not determine"
+  ],
+  "manual_checks_to_do": [
+    "specific things to verify manually in the decompiled code"
+  ]
+}

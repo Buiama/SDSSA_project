@@ -1,0 +1,233 @@
+{
+  "file": "sample_01.apk",
+  "size_bytes": 1075893,
+  "sha256": "26deed22f8f2b611a1aeb2abb03d65fde6a31674abbcf09a9d19a85a1b91bbca",
+  "md5": "6596db3914974f6a102f17b1a6bca51d",
+  "package": "pl.lidwin.letmespy",
+  "app_name": "LMS",
+  "version_name": "1.05",
+  "version_code": "5",
+  "min_sdk": "8",
+  "target_sdk": "20",
+  "signing": {
+    "v1": true,
+    "v2": false,
+    "v3": false,
+    "certificates": [
+      {
+        "subject": "Common Name: Rafal Lidwin, Organizational Unit: QR ONLINE, Organization: LIDWIN.PL, Locality: Krakow, State/Province: Malopolska, Country: PL",
+        "issuer": "Common Name: Rafal Lidwin, Organizational Unit: QR ONLINE, Organization: LIDWIN.PL, Locality: Krakow, State/Province: Malopolska, Country: PL",
+        "sha256": "729EEA15BA17731DBFFA83AF3B5AF355378D0FFE112EEE4F7720207348402A12"
+      }
+    ]
+  },
+  "archive": {
+    "dex_files": [
+      "classes.dex"
+    ],
+    "native_abis": [],
+    "native_lib_count": 0,
+    "entry_count": 124
+  },
+  "permissions": [
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.GET_ACCOUNTS",
+    "android.permission.INTERNET",
+    "android.permission.PROCESS_OUTGOING_CALLS",
+    "android.permission.READ_CALL_LOG",
+    "android.permission.READ_CONTACTS",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.READ_SMS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.RECEIVE_SMS",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.WAKE_LOCK",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "com.google.android.c2dm.permission.RECEIVE",
+    "pl.lidwin.letmespy.permission.C2D_MESSAGE"
+  ],
+  "permission_categories": {
+    "location": [
+      "android.permission.ACCESS_COARSE_LOCATION",
+      "android.permission.ACCESS_FINE_LOCATION"
+    ],
+    "sms_mms": [
+      "android.permission.READ_SMS",
+      "android.permission.RECEIVE_SMS"
+    ],
+    "calls_phone": [
+      "android.permission.PROCESS_OUTGOING_CALLS",
+      "android.permission.READ_CALL_LOG"
+    ],
+    "contacts_accounts": [
+      "android.permission.GET_ACCOUNTS",
+      "android.permission.READ_CONTACTS"
+    ],
+    "microphone": [
+      "android.permission.RECORD_AUDIO"
+    ],
+    "storage_media": [
+      "android.permission.READ_EXTERNAL_STORAGE",
+      "android.permission.WRITE_EXTERNAL_STORAGE"
+    ],
+    "network": [
+      "android.permission.INTERNET"
+    ],
+    "persistence_background": [
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.WAKE_LOCK"
+    ]
+  },
+  "uncategorized_platform_permissions": [],
+  "components": {
+    "activity": [
+      {
+        "name": "pl.lidwin.letmespy.LunchActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": [
+          {
+            "actions": [
+              "android.intent.action.MAIN"
+            ],
+            "categories": [
+              "android.intent.category.LAUNCHER"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "pl.lidwin.letmespy.DashboardActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "pl.lidwin.letmespy.LoginActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "pl.lidwin.letmespy.AuthorizeActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "pl.lidwin.letmespy.RegisterActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "pl.lidwin.letmespy.AddActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      },
+      {
+        "name": "pl.lidwin.letmespy.PhoneActivity",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      }
+    ],
+    "service": [
+      {
+        "name": "pl.lidwin.letmespy.LMSService",
+        "exported": null,
+        "enabled": null,
+        "permission": null,
+        "filters": []
+      }
+    ],
+    "receiver": [
+      {
+        "name": "pl.lidwin.letmespy.SmsIn",
+        "exported": "true",
+        "enabled": "true",
+        "permission": "android.permission.BROADCAST_SMS",
+        "filters": [
+          {
+            "actions": [
+              "android.provider.Telephony.SMS_RECEIVED"
+            ],
+            "categories": []
+          },
+          {
+            "actions": [
+              "android.provider.Telephony.SMS_DELIVER"
+            ],
+            "categories": []
+          }
+        ]
+      },
+      {
+        "name": "pl.lidwin.letmespy.StartReceiver",
+        "exported": "false",
+        "enabled": "true",
+        "permission": null,
+        "filters": [
+          {
+            "actions": [
+              "android.intent.action.BOOT_COMPLETED"
+            ],
+            "categories": []
+          }
+        ]
+      },
+      {
+        "name": "pl.lidwin.letmespy.CallReceiver",
+        "exported": "true",
+        "enabled": null,
+        "permission": null,
+        "filters": [
+          {
+            "actions": [
+              "android.intent.action.NEW_OUTGOING_CALL"
+            ],
+            "categories": []
+          }
+        ]
+      },
+      {
+        "name": "pl.lidwin.letmespy.PushReceiver",
+        "exported": null,
+        "enabled": null,
+        "permission": "com.google.android.c2dm.permission.SEND",
+        "filters": [
+          {
+            "actions": [
+              "com.google.android.c2dm.intent.RECEIVE"
+            ],
+            "categories": [
+              "pl.lidwin.letmespy"
+            ]
+          }
+        ]
+      }
+    ],
+    "provider": []
+  },
+  "indicators": {
+    "has_launcher_activity": true,
+    "boot_receiver": true,
+    "sms_received_receiver": true,
+    "call_state_or_outgoing_receiver": true,
+    "accessibility_service": [],
+    "notification_listener": [],
+    "device_admin_receiver": [],
+    "overlay_permission": false,
+    "exported_components_explicit": 2,
+    "exported_components": 4
+  }
+}

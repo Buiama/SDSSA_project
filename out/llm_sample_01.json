@@ -1,0 +1,60 @@
+{
+    "stalkerware_likelihood": "high",
+    "rationale": "The app pairs broad surveillance permissions for location, communications, and audio (E2, E3, E4, E6) with boot and event persistence (E9, E10) under the package name pl.lidwin.letmespy (E1). Static flows show database cursor data sent over HTTP (E14, E18).",
+    "data_categories": [
+        {
+            "category": "communications",
+            "evidence": [
+                "E3",
+                "E4",
+                "E5"
+            ]
+        },
+        {
+            "category": "location",
+            "evidence": [
+                "E2"
+            ]
+        },
+        {
+            "category": "audio_and_storage",
+            "evidence": [
+                "E6",
+                "E7"
+            ]
+        }
+    ],
+    "possible_transmission_channels": [
+        {
+            "channel": "network",
+            "evidence": [
+                "E8",
+                "E14",
+                "E18"
+            ]
+        }
+    ],
+    "concealment_or_persistence": [
+        {
+            "indicator": "boot_and_background_persistence",
+            "evidence": [
+                "E9",
+                "E10"
+            ]
+        },
+        {
+            "indicator": "event_triggered_receivers",
+            "evidence": [
+                "E10"
+            ]
+        }
+    ],
+    "missing_evidence": [
+        "Exact database tables read via Cursor.getString and remote HTTP endpoints are unknown.",
+        "User consent disclosures and runtime launcher-icon hiding behavior are unknown."
+    ],
+    "manual_checks_to_do": [
+        "Trace Cursor.getString sources and HTTP destination endpoints in DefaultHttpClient.execute calls (E14, E18).",
+        "Review receiver implementations and UI activities for undisclosed background collection or runtime concealment (E10, E15, E16)."
+    ]
+}

@@ -1,0 +1,200 @@
+{
+"stalkerware_likelihood": "high",
+"rationale": "The application declares broad surveillance permissions spanning fine and coarse location (E2), SMS reading/receiving/sending (E3), call logs and outgoing call interception (E4), contacts (E5), microphone audio recording (E6), and camera access (E7). It combines these with persistence and privileged device controls, including a boot receiver (E10, E13), a device administrator receiver (E13), screen overlay permissions (E11, E13), and secure settings modification (E12). Static data-flow analysis confirms exfiltration of location coordinates, device/SIM/subscriber identifiers, phone numbers, Wi-Fi SSIDs, and database cursor strings over HTTP (E17, E18, E19, E20, E21, E22, E23, E27, E28, E30, E31, E32, E33, E34, E35, E36, E38, E39), alongside writing SMS message bodies and GPS coordinates to a BufferedWriter (E25, E26, E37, E40, E41).",
+"data_categories": [
+{
+"category": "location",
+"evidence": [
+"E2",
+"E19",
+"E20",
+"E25",
+"E26",
+"E28",
+"E31",
+"E33",
+"E38",
+"E40",
+"E41"
+]
+},
+{
+"category": "sms_mms",
+"evidence": [
+"E3",
+"E13",
+"E37"
+]
+},
+{
+"category": "calls_phone_and_device_identifiers",
+"evidence": [
+"E4",
+"E13",
+"E18",
+"E21",
+"E22",
+"E23",
+"E32",
+"E34",
+"E35",
+"E36"
+]
+},
+{
+"category": "contacts_accounts",
+"evidence": [
+"E5"
+]
+},
+{
+"category": "audio_microphone",
+"evidence": [
+"E6",
+"E12"
+]
+},
+{
+"category": "camera",
+"evidence": [
+"E7"
+]
+},
+{
+"category": "storage_media",
+"evidence": [
+"E8"
+]
+},
+{
+"category": "network_wifi_identifiers",
+"evidence": [
+"E9",
+"E27",
+"E39"
+]
+},
+{
+"category": "database_cursor_records",
+"evidence": [
+"E17",
+"E30"
+]
+}
+],
+"possible_transmission_channels": [
+{
+"channel": "network_http",
+"evidence": [
+"E9",
+"E12",
+"E16",
+"E17",
+"E18",
+"E19",
+"E20",
+"E21",
+"E22",
+"E23",
+"E27",
+"E28",
+"E29",
+"E30",
+"E31",
+"E32",
+"E33",
+"E34",
+"E35",
+"E36",
+"E38",
+"E39"
+]
+},
+{
+"channel": "sms",
+"evidence": [
+"E3"
+]
+},
+{
+"channel": "file_or_stream_writer",
+"evidence": [
+"E8",
+"E16",
+"E24",
+"E25",
+"E26",
+"E29",
+"E37",
+"E40",
+"E41"
+]
+}
+],
+"concealment_or_persistence": [
+{
+"indicator": "launcher_activity_declared_in_manifest",
+"evidence": [
+"E13"
+]
+},
+{
+"indicator": "boot_receiver_persistence",
+"evidence": [
+"E10",
+"E13"
+]
+},
+{
+"indicator": "background_services_and_wake_lock",
+"evidence": [
+"E10",
+"E14"
+]
+},
+{
+"indicator": "device_admin_receiver",
+"evidence": [
+"E13"
+]
+},
+{
+"indicator": "screen_overlay_permission",
+"evidence": [
+"E11",
+"E13"
+]
+},
+{
+"indicator": "sms_and_call_event_receivers",
+"evidence": [
+"E13",
+"E14"
+]
+},
+{
+"indicator": "system_and_secure_settings_modification",
+"evidence": [
+"E12"
+]
+}
+],
+"missing_evidence": [
+"The remote server URLs, domain names, IP addresses, and transport security settings used by DefaultHttpClient.execute (E17, E18, E19, E20, E21, E22, E23, E27, E28, E30, E31, E32, E33, E34, E35, E36, E38, E39) are unknown.",
+"The specific ContentProvider URIs or SQLite tables queried via android.database.Cursor.getString prior to HTTP transmission (E17, E30) are unknown.",
+"The underlying file paths or output stream destinations for java.io.BufferedWriter.write and java.io.ByteArrayOutputStream.write (E24, E25, E26, E37, E40, E41) are unknown.",
+"Whether microphone recording (E6), camera capture (E7), contacts reading (E5), or outbound SMS sending (E3) are actively invoked in code is unknown because no corresponding FlowDroid flows appear in E17-E28 or E30-E41 and decompiled code was not provided.",
+"Whether the app programmatically hides its launcher icon at runtime (despite has_launcher_activity being true in E13) or presents visible user consent disclosures is unknown.",
+"The exact intent filters, actions, and permission protections on the 8 exported components and 8 broadcast receivers (E13, E14) are unknown.",
+"The contents of the 91 flows excluded by the sink filter in 'sample_03_default_flows_filtered' (120 total vs. 29 kept, E16) are unknown."
+],
+"manual_checks_to_do": [
+"Inspect all call sites of DefaultHttpClient.execute (E17, E18, E19, E20, E21, E22, E23, E27, E28, E30, E31, E32, E33, E34, E35, E36, E38, E39) in the single DEX file (E15) to identify backend endpoints, request parameters, and whether TLS/HTTPS is enforced.",
+"Trace the android.database.Cursor.getString sources (E17, E30) back to their ContentResolver.query or SQLiteDatabase query calls to verify which data stores (such as SMS, call logs, or contacts) are read and transmitted.",
+"Examine the BufferedWriter.write and ByteArrayOutputStream.write call sites (E24, E25, E26, E37, E40, E41) to determine whether SMS bodies and location coordinates are written to external storage files (E8) or serialized into network buffers.",
+"Decompile and inspect the 8 broadcast receivers (E14), specifically the boot receiver, SMS received receiver, call state/outgoing receiver, and com.lsdroid.cerberus.AdminReceiver (E13), to check for remote command triggers via SMS/calls and anti-uninstall restrictions.",
+"Search the DEX bytecode (E15) for PackageManager.setComponentEnabledSetting to determine whether the app dynamically disables its launcher activity (E13) to conceal its presence.",
+"Audit all references to audio recording APIs (E6), camera APIs (E7), SmsManager (E3), and Settings.Secure (E12) to verify if covert recording, SMS command replies, or silent device setting changes are implemented.",
+"Review the 19 activities (E14) and 8 exported components (E13) to check for user-facing consent screens, visible notifications, or exposed unauthenticated entry points."
+]
+}

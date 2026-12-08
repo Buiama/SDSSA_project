@@ -1,0 +1,31 @@
+% Starter source/sink list for FlowDroid (format: <Class: ReturnType method(ParamTypes)> -> _SOURCE_ / _SINK_).
+% Run it ALONGSIDE the default SuSi list and compare the two; document both in the report.
+% Verify each signature against the android.jar you analyse with; remove what does not resolve.
+
+% ---- sources: location
+<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)> -> _SOURCE_
+<android.location.Location: double getLatitude()> -> _SOURCE_
+<android.location.Location: double getLongitude()> -> _SOURCE_
+% ---- sources: phone / identity
+<android.telephony.TelephonyManager: java.lang.String getDeviceId()> -> _SOURCE_
+<android.telephony.TelephonyManager: java.lang.String getSubscriberId()> -> _SOURCE_
+<android.telephony.TelephonyManager: java.lang.String getLine1Number()> -> _SOURCE_
+<android.telephony.TelephonyManager: java.lang.String getSimSerialNumber()> -> _SOURCE_
+<android.accounts.AccountManager: android.accounts.Account[] getAccounts()> -> _SOURCE_
+% ---- sources: SMS content
+<android.telephony.SmsMessage: java.lang.String getMessageBody()> -> _SOURCE_
+<android.telephony.SmsMessage: java.lang.String getOriginatingAddress()> -> _SOURCE_
+% ---- sources: content providers (contacts, SMS, call log are read through ContentResolver)
+<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)> -> _SOURCE_
+% ---- sources: audio
+<android.media.AudioRecord: int read(byte[],int,int)> -> _SOURCE_
+
+% ---- sinks: network
+<java.io.OutputStream: void write(byte[])> -> _SINK_
+<java.io.OutputStream: void write(byte[],int,int)> -> _SINK_
+<java.net.URL: java.net.URLConnection openConnection()> -> _SINK_
+% ---- sinks: SMS
+<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)> -> _SINK_
+% ---- sinks: log / local storage (useful to see leaks that stay on the device)
+<android.util.Log: int d(java.lang.String,java.lang.String)> -> _SINK_
+<android.util.Log: int i(java.lang.String,java.lang.String)> -> _SINK_

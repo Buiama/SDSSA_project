@@ -1,0 +1,22 @@
+{
+  "file": "sample_02.xml",
+  "flows_all_reported_by_flowdroid": 1,
+  "filters": {
+    "sink_regex": null,
+    "source_regex": null
+  },
+  "flows_total": 1,
+  "flows_distinct": 1,
+  "unique_pairs": 1,
+  "pairs": [
+    {
+      "source": "android.database.Cursor.getString",
+      "sink": "android.util.Log.d",
+      "count": 1,
+      "count_raw": 1,
+      "enclosing_methods_sample": [
+        "<com.mspy.lite.child.sensor.n: void a(android.database.Cursor)>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+### SYSTEM
+You are assisting a defensive static-analysis study of Android apps for stalkerware indicators. Use ONLY the numbered evidence provided. Cite evidence IDs (E1, E2, ...) for every claim. If evidence is missing, say 'unknown' rather than guessing. Do not speculate about code you were not shown. Answer with a single JSON object and nothing else.
+
+### USER
+Prompt version: v2
+
+EVIDENCE
+E1: package=pl.lidwin.letmespy versionName=1.05 minSdk=8 targetSdk=20
+E2: permission category 'location': ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION
+E3: permission category 'sms_mms': READ_SMS, RECEIVE_SMS
+E4: permission category 'calls_phone': PROCESS_OUTGOING_CALLS, READ_CALL_LOG
+E5: permission category 'contacts_accounts': GET_ACCOUNTS, READ_CONTACTS
+E6: permission category 'microphone': RECORD_AUDIO
+E7: permission category 'storage_media': READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE
+E8: permission category 'network': INTERNET
+E9: permission category 'persistence_background': RECEIVE_BOOT_COMPLETED, WAKE_LOCK
+E10: manifest indicators: {"has_launcher_activity": true, "boot_receiver": true, "sms_received_receiver": true, "call_state_or_outgoing_receiver": true, "accessibility_service": [], "notification_listener": [], "device_admin_receiver": [], "overlay_permission": false, "exported_components_explicit": 2, "exported_components": 4}
+E11: component counts: {"activity": 7, "service": 1, "receiver": 4, "provider": 0}
+E12: dex files=1 native libs=0
+E13: FlowDroid run 'sample_01_default_flows': 14 flows reported in total; 14 kept after filtering (sink filter: None); of these 14 are distinct (duplicate reports of the same connection removed); 3 unique source->sink pairs (a filtered list can hide flows to sinks that the filter does not cover)
+E14: flow [sample_01_default_flows]: android.database.Cursor.getString -> org.apache.http.impl.client.DefaultHttpClient.execute (x12)
+E15: flow [sample_01_default_flows]: pl.lidwin.letmespy.LoginActivity.findViewById -> org.apache.http.impl.client.DefaultHttpClient.execute (x1)
+E16: flow [sample_01_default_flows]: pl.lidwin.letmespy.RegisterActivity.findViewById -> org.apache.http.impl.client.DefaultHttpClient.execute (x1)
+E17: FlowDroid run 'sample_01_starter_v2_flows': 28 flows reported in total; 28 kept after filtering (sink filter: None); of these 14 are distinct (duplicate reports of the same connection removed); 3 unique source->sink pairs (a filtered list can hide flows to sinks that the filter does not cover)
+E18: flow [sample_01_starter_v2_flows]: android.database.Cursor.getString -> org.apache.http.impl.client.DefaultHttpClient.execute (x12)
+E19: flow [sample_01_starter_v2_flows]: pl.lidwin.letmespy.RegisterActivity.findViewById -> org.apache.http.impl.client.DefaultHttpClient.execute (x1)
+E20: flow [sample_01_starter_v2_flows]: pl.lidwin.letmespy.LoginActivity.findViewById -> org.apache.http.impl.client.DefaultHttpClient.execute (x1)
+
+Return JSON with exactly this structure:
+{
+  "stalkerware_likelihood": "low | medium | high",
+  "rationale": "2-4 sentences citing evidence IDs",
+  "data_categories": [
+    {
+      "category": "e.g. location, sms, calls, contacts, audio, camera, media",
+      "evidence": [
+        "E#"
+      ]
+    }
+  ],
+  "possible_transmission_channels": [
+    {
+      "channel": "e.g. network, sms",
+      "evidence": [
+        "E#"
+      ]
+    }
+  ],
+  "concealment_or_persistence": [
+    {
+      "indicator": "e.g. no launcher activity, boot receiver",
+      "evidence": [
+        "E#"
+      ]
+    }
+  ],
+  "missing_evidence": [
+    "what you could not determine"
+  ],
+  "manual_checks_to_do": [
+    "specific things to verify manually in the decompiled code"
+  ]
+}
